@@ -1,10 +1,12 @@
 # GitPLM Parts Project
 This repository has been forked from [git-plm/parts](https://github.com/git-plm/parts).  Check it out for excellent info on IPN numbering schemes.  All that info has been stripped out in this fork to focus on the KiCad parts database and its day-to-day usage.
 
-## Debugging broken `*.kicad_dbl` files
-Sometimes when you modify the `#gplm.kicad_dbl` file, there is a typo and KiCad will no longer load it and does not give you any helpful debugging messages. You can use the [`jq`](https://github.com/jqlang/jq) command line utility to quickly find errors in the file, since the `kicad_dbl` format appears to be JSON.
-
-`jq . \#gplm.kicad_dbl`
+## Installation
+### Ubuntu
+```
+sudo apt install sqlite3 libsqliteodbc
+snap install sqlitebrowser 
+```
 
 ## Adding New Parts
 ### Footprint and Symbol already exist
@@ -48,3 +50,8 @@ Initially, this part database will be optimized for low-cost rapid prototyping a
 - `database` - CSV files and the SQLite3 database file
 - `symbols` - custom KiCad symbols
 - `footprints` - custom KiCad footprints
+
+## Debugging broken `*.kicad_dbl` files
+Sometimes when you modify the `#gplm.kicad_dbl` file, there is a typo and KiCad will no longer load it and does not give you any helpful debugging messages. You can use the [`jq`](https://github.com/jqlang/jq) command line utility to quickly find errors in the file, since the `kicad_dbl` format appears to be JSON.
+
+`jq . \#gplm.kicad_dbl`
